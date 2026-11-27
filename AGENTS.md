@@ -1,0 +1,13 @@
+# RapidAuth plugin starter instructions
+
+## First step for a new plugin
+
+In a repository created from this template, open [`plugin.json`](plugin.json)
+and replace `starter` in `id` with the plugin's stable ID before adapting the
+example or testing installation. Start the ID with a lowercase letter. Use
+lowercase letters and digits, with single hyphens between groups if needed.
+
+Use the same ID in the RapidAuth source catalog and in installation commands.
+RapidAuth installs the code under `plugins/<id>/` and mounts the example
+dashboard page at `/dashboard/extensions/<id>`. For example, the Organizations
+plugin uses `organizations` as its ID.
