@@ -9,6 +9,12 @@ In your new repository, open [`plugin.json`](plugin.json) and replace the `id`
 value `starter` with your plugin's stable ID. For example, the Organizations
 plugin uses `organizations`. See [the plugin ID rules](AGENTS.md#first-step-for-a-new-plugin).
 
+## Second step after using this template
+
+Update the new repository's README with the plugin's name and what it
+contributes. Use the new ID in the dashboard route, installation commands,
+and test path. See [the README checklist](AGENTS.md#second-step-for-a-new-plugin).
+
 | File | Purpose |
 | --- | --- |
 | [`plugin.json`](plugin.json) | Plugin ID, version, compatible releases and contributions |
@@ -16,8 +22,8 @@ plugin uses `organizations`. See [the plugin ID rules](AGENTS.md#first-step-for-
 | [`messages/en.json`](messages/en.json) and [`messages/es.json`](messages/es.json) | Localized navigation and page titles |
 | [`src/page.test.tsx`](src/page.test.tsx) | Vitest check for both page titles in a RapidAuth host |
 
-After setting the ID, confirm the RapidAuth range you tested and update the
-README and both catalogs. Include the license chosen for your plugin before
+After updating the README, confirm the RapidAuth range you tested and update
+both message catalogs. Include the license chosen for your plugin before
 publishing. A stable tag such as `v1.0.0` must match the version in `plugin.json`.
 
 To test a local tag, point the official-source catalog of a disposable
