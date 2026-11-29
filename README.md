@@ -72,6 +72,18 @@ is empty. If those tests fail in the installed checkout, compare the same
 tests on a clean checkout of the same host commit and record the result
 alongside the plugin-specific checks.
 
+## Review the plugin live
+
+For developer review, use a prepared local RapidAuth checkout with the
+current plugin revision installed. Run the supplied start command in your
+terminal and open the exact URL from the handoff. It includes a test
+account and role, a first interaction to try, and the path to the installed
+code under `plugins/<id>/`.
+
+The walkthrough covers unpublished revisions, isolated databases and email,
+and what the developer needs to start and stop a live preview.
+[Ver un plugin en RapidAuth en local](docs/vista-local.md)
+
 ## Apply improvements to an existing plugin
 
 GitHub creates a copy of the starter when you use the template. To pick up
@@ -80,7 +92,7 @@ repository. Fetching updates `FETCH_HEAD` and leaves your files in place.
 
 ```bash
 git fetch https://github.com/CodeLab614/rapidauth-plugin-template.git main
-git diff HEAD FETCH_HEAD -- AGENTS.md README.md plugin.json
+git diff HEAD FETCH_HEAD -- AGENTS.md README.md plugin.json docs/vista-local.md
 ```
 
 Apply the reusable instructions and examples while keeping your plugin's ID,

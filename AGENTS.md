@@ -34,6 +34,25 @@ initialization and queries inside the actions, endpoints or hooks that use
 them. A write split across Prisma and Better Auth must use the same database
 transaction when the operation must succeed or roll back as a unit.
 
+## Provide a live RapidAuth preview
+
+For each plugin milestone ready for developer review, prepare a working
+local RapidAuth checkout with that exact plugin revision installed through
+the host's plugin CLI. Verify the contributed route or workflow after signing
+in as the intended test role. Use local test data and a local inbox when the
+flow sends email.
+
+Leave the prepared checkout available and provide one foreground start
+command, the local URL and menu path, the test account and role, how to get
+its password, and the first action that demonstrates the change. Include the
+location of the installed code, the plugin revision, and how to stop every
+service started for the preview. Shut down the services you used to verify
+the preview so the developer can start it in their own terminal.
+
+Follow the [live review procedure](docs/vista-local.md). If multiple plugins
+are being developed at once, use a separate checkout, test database and free
+ports for each preview.
+
 ## Keep the shared templates current
 
 When plugin work reveals a reusable setup or verification step, update
