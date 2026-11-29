@@ -53,6 +53,21 @@ Follow the [live review procedure](docs/vista-local.md). If multiple plugins
 are being developed at once, use a separate checkout, test database and free
 ports for each preview.
 
+## Contribute actions and views only when they fit
+
+When a plugin adds server actions that can be used outside their forms, it
+should contribute `actions` descriptors following the
+[RapidAuth guide](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#contribute-actions-for-agents).
+Reuse the schema and the roles of each action, and never expose credentials,
+two-factor steps or deleting one's own account. A descriptor does not grant
+permissions, so keep the session and role checks inside the action.
+
+Contribute a `dashboardView` only in a plugin whose purpose is to replace the
+dashboard. It replaces the dashboard for every user it is active for, so the
+starter keeps it out. See
+[the guide](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#offer-an-alternative-dashboard-view)
+and always offer a way back to the dashboard.
+
 ## Keep the shared templates current
 
 When plugin work reveals a reusable setup or verification step, update

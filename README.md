@@ -72,6 +72,18 @@ is empty. If those tests fail in the installed checkout, compare the same
 tests on a clean checkout of the same host commit and record the result
 alongside the plugin-specific checks.
 
+## Optional contributions for agents and alternative views
+
+The starter does not enable these contributions on purpose. A plugin can
+declare `actions` descriptors so a consumer such as an agent can offer its
+server actions, and a `dashboardView` that replaces the dashboard shell.
+An active `dashboardView` would replace the dashboard for every plugin created
+from this template, so add it only when that is the purpose of your plugin.
+Both need `coreRange.since` set to the RapidAuth release that introduces them.
+
+- Actions for agents · [English](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#contribute-actions-for-agents) · [Español](https://github.com/CodeLab614/rapidauth/blob/main/docs/es/21-desarrollo-de-plugins.md#aportar-acciones-para-agentes)
+- Alternative dashboard view · [English](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#offer-an-alternative-dashboard-view) · [Español](https://github.com/CodeLab614/rapidauth/blob/main/docs/es/21-desarrollo-de-plugins.md#ofrecer-una-vista-alternativa-del-panel)
+
 ## Review the plugin live
 
 For developer review, use a prepared local RapidAuth checkout with the
