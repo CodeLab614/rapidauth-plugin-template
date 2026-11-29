@@ -22,11 +22,14 @@ tag and installation commands to the version declared in `plugin.json`.
 ## Verify from a RapidAuth host
 
 Use the [local test procedure](README.md#test-from-a-rapidauth-host) on a
-compatible RapidAuth checkout. Set the plugin version and the tested host
-range in `plugin.json`. Run the installed plugin's own tests, TypeScript,
-lint and any applicable integration checks. For Prisma contributions, verify
-deployment on an empty database and on a database with the prior plugin
-schema when an upgrade path exists.
+compatible RapidAuth checkout. Set the plugin version and `coreRange` in
+`plugin.json`: set `since` to the first RapidAuth release that provides what
+the plugin uses and `before` to the next major version (such as `3.0.0`),
+because RapidAuth only adds plugin extension points within a major version.
+Run the installed plugin's own tests, TypeScript, lint and any applicable
+integration checks. For Prisma contributions, verify deployment on an empty
+database and on a database with the prior plugin schema when an upgrade path
+exists.
 
 A Better Auth factory is loaded by the generated plugin registry when the
 host resolves navigation or configures authentication. Keep database
@@ -52,6 +55,21 @@ the preview so the developer can start it in their own terminal.
 Follow the [live review procedure](docs/vista-local.md). If multiple plugins
 are being developed at once, use a separate checkout, test database and free
 ports for each preview.
+
+## Contribute actions and views only when they fit
+
+When a plugin adds server actions that can be used outside their forms, it
+should contribute `actions` descriptors following the
+[RapidAuth guide](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#contribute-actions-for-agents).
+Reuse the schema and the roles of each action, and never expose credentials,
+two-factor steps or deleting one's own account. A descriptor does not grant
+permissions, so keep the session and role checks inside the action.
+
+Contribute a `dashboardView` only in a plugin whose purpose is to replace the
+dashboard. It replaces the dashboard for every user it is active for, so the
+starter keeps it out. See
+[the guide](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#offer-an-alternative-dashboard-view)
+and always offer a way back to the dashboard.
 
 ## Keep the shared templates current
 

@@ -22,11 +22,13 @@ and test path. See [the README checklist](AGENTS.md#second-step-for-a-new-plugin
 | [`messages/en.json`](messages/en.json) and [`messages/es.json`](messages/es.json) | Localized navigation and page titles |
 | [`src/page.test.tsx`](src/page.test.tsx) | Vitest check for both page titles in a RapidAuth host |
 
-After updating the README, confirm the RapidAuth versions you tested and
-update both message catalogs. The starter declares `0.1.0` for RapidAuth
-`2.11.x`. As the plugin evolves, set its supported range based on the host
-versions you verify. Review the license before publishing. The release tag
-must match the manifest version, such as `v0.1.0` for `0.1.0`.
+After updating the README, confirm `coreRange` in `plugin.json` and update
+both message catalogs. The starter declares `0.1.0` for RapidAuth `2.11.0`
+through `2.x` (`before: "3.0.0"`). Within a major version, RapidAuth only adds
+plugin extension points without breaking existing ones, so set `since` to the
+release that introduces what the plugin uses and `before` to the next major
+version (`3.0.0`). Review the license before publishing. The release tag must
+match the manifest version, such as `v0.1.0` for `0.1.0`.
 
 ## Test from a RapidAuth host
 
@@ -71,6 +73,18 @@ Some host tests exercise a pristine template and assume the plugin registry
 is empty. If those tests fail in the installed checkout, compare the same
 tests on a clean checkout of the same host commit and record the result
 alongside the plugin-specific checks.
+
+## Optional contributions for agents and alternative views
+
+The starter does not enable these contributions on purpose. A plugin can
+declare `actions` descriptors so a consumer such as an agent can offer its
+server actions, and a `dashboardView` that replaces the dashboard shell.
+An active `dashboardView` would replace the dashboard for every plugin created
+from this template, so add it only when that is the purpose of your plugin.
+Both need `coreRange.since` set to `2.12.0` or later (with `before` at `3.0.0`).
+
+- Actions for agents · [English](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#contribute-actions-for-agents) · [Español](https://github.com/CodeLab614/rapidauth/blob/main/docs/es/21-desarrollo-de-plugins.md#aportar-acciones-para-agentes)
+- Alternative dashboard view · [English](https://github.com/CodeLab614/rapidauth/blob/main/docs/en/21-plugin-development.md#offer-an-alternative-dashboard-view) · [Español](https://github.com/CodeLab614/rapidauth/blob/main/docs/es/21-desarrollo-de-plugins.md#ofrecer-una-vista-alternativa-del-panel)
 
 ## Review the plugin live
 
