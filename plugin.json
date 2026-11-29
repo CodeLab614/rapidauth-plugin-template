@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "coreRange": {
     "since": "2.11.0",
-    "before": "2.12.0"
+    "before": "3.0.0"
   },
   "contributions": [
     { "kind": "page", "surface": "dashboard", "path": "", "source": "src/page.tsx" },

@@ -22,11 +22,14 @@ tag and installation commands to the version declared in `plugin.json`.
 ## Verify from a RapidAuth host
 
 Use the [local test procedure](README.md#test-from-a-rapidauth-host) on a
-compatible RapidAuth checkout. Set the plugin version and the tested host
-range in `plugin.json`. Run the installed plugin's own tests, TypeScript,
-lint and any applicable integration checks. For Prisma contributions, verify
-deployment on an empty database and on a database with the prior plugin
-schema when an upgrade path exists.
+compatible RapidAuth checkout. Set the plugin version and `coreRange` in
+`plugin.json`: set `since` to the first RapidAuth release that provides what
+the plugin uses and `before` to the next major version (such as `3.0.0`),
+because RapidAuth only adds plugin extension points within a major version.
+Run the installed plugin's own tests, TypeScript, lint and any applicable
+integration checks. For Prisma contributions, verify deployment on an empty
+database and on a database with the prior plugin schema when an upgrade path
+exists.
 
 A Better Auth factory is loaded by the generated plugin registry when the
 host resolves navigation or configures authentication. Keep database
